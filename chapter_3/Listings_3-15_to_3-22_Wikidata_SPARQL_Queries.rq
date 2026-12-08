@@ -83,6 +83,10 @@ WHERE {
         ?person :has_social_relationship ?otherPerson . }}
 
 # Listing 3-22. SPARQL Query to Retrieve Each Person, Count and List their Number of Social Relations
+# Also using Jiyong's fix for this as well to be sure count is correct
+PREFIX franzOption_inferenceMode: <franz:rdfs++>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX : <https://michaeldebellis.com/people/>
 SELECT ?person (COUNT(?other) AS ?numRelationships)
 WHERE {?person a :Person .
   OPTIONAL {?person :has_social_relationship ?other.}}

@@ -70,7 +70,8 @@ SELECT ?item ?itemLabel ?itemImage ?value ?valueLabel ?valueImage ?edgeLabel WHE
 # This corrects a bug in the AllegroGraph reasoner that doesn't handle 
 # combinations of both super and symmetric properties
 # Also, makes sure to weed out duplicates.
-# Thanks to: Jiyong Jeong for pointing out the error. 
+# Thanks to: Jiyong Jeong for pointing out the error. For more on the issue
+# see: https://github.com/mdebellis/SemanticKG-Design/issues/6 
 PREFIX franzOption_inferenceMode: <franz:rdfs++>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX : <https://michaeldebellis.com/people/>

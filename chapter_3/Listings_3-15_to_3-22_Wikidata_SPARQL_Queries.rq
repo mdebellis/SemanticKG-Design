@@ -67,13 +67,19 @@ SELECT ?item ?itemLabel ?itemImage ?value ?valueLabel ?valueImage ?edgeLabel WHE
 # 5. Run the revised query, and view the graph.
 
 # Listing 3-21. SPARQL Query to Retrieve Any Person with No Social Relations
-PREFIX owl:  <http://www.w3.org/2002/07/owl#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX :  <https://michaeldebellis.com/people/>
-SELECT ?person 
-WHERE {?person rdf:type :Person.
-FILTER NOT EXISTS {?person :has_social_relationship ?otherPerson.}}
+# This corrects a bug in the AllegroGraph reasoner that doesn't handle 
+# combinations of both super and symmetric properties
+# Also, makes sure to weed out duplicates.
+# Thanks to: Jiyong Jeong for pointing out the error. 
+PREFIX franzOption_inferenceMode: <franz:rdfs++>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX : <https://michaeldebellis.com/people/>
+
+SELECT DISTINCT ?person
+WHERE {
+    ?person rdf:type :Person .
+    FILTER NOT EXISTS {
+        ?person :has_social_relationship ?otherPerson . }}
 
 # Listing 3-22. SPARQL Query to Retrieve Each Person, Count and List their Number of Social Relations
 SELECT ?person (COUNT(?other) AS ?numRelationships)
